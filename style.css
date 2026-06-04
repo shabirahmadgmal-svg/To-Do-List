@@ -7,165 +7,233 @@
 }
 
 body {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: start;
-  padding-top: 80px;
-  color: #333;
+  justify-content: center;
+  padding: 20px;
+  color: #fff;
+}
+
+/* Main Wrapper for exact responsiveness */
+.todo-container {
+  width: 100%;
+  max-width: 480px; /* Bade mobiles aur tablets par isse bada nahi hoga */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 30px 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
 }
 
 /* Title and Subtitle */
 h1 {
+  color: #eff0f3ce;
   font-size: 2.5rem;
-  color: #fff;
-  margin-bottom: 10px;
-  letter-spacing: 1px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 p {
-  color: #e0e0e0;
-  margin-bottom: 25px;
-  font-size: 1rem;
+  color: #e0e7ff;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+  opacity: 0.9;
 }
 
 /* Input & Button Container */
+.input-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
 #todo-input {
-  width: 320px;
-  padding: 10px 14px;
-  margin: 20px 0;
-  border-radius: 8px;
-  border: none;
+  flex: 1; /* Bachi hui saari jagah khud le lega */
+  min-width: 0; /* Flexbox text overflow issues ko prevent karta hai */
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid transparent;
   outline: none;
   font-size: 1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2937;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 #todo-input:focus {
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
-  transform: scale(1.02);
+  border-color: #a78bfa;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.3);
 }
 
-/* Add Button */
+/* Add / Update Button */
 #add-btn {
-  margin-left: 10px;
-  padding: 10px 20px;
-  background: #4e54c8;
+  padding: 14px 24px;
+  background: #10b981; /* Default Add ke liye clean green color */
   color: #fff;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 #add-btn:hover {
-  background: #8f94fb;
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+/* Jab button "Update" mode me jaye */
+#add-btn.edit-mode {
+  background: #f59e0b; /* Orange color warning/edit mode ke liye */
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+#add-btn.edit-mode:hover {
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
 }
 
 /* Todo List Container */
 #todo-list {
   list-style: none;
-  margin-top: 30px;
   padding: 0;
-  width: 360px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 380px;
+  overflow-y: auto; /* Agar list lambi ho jaye to scrollbar aa jaye container ke andar */
+  padding-right: 4px;
+}
+
+/* Custom Scrollbar for list container */
+#todo-list::-webkit-scrollbar {
+  width: 6px;
+}
+#todo-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
 }
 
 /* Each Todo Item */
 #todo-list li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  color: #fff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: background 0.3s ease;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideIn 0.35s ease forwards;
 }
 
 #todo-list li:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(2px);
 }
 
 /* Checkbox styling */
 #todo-list input[type="checkbox"] {
-  accent-color: #50fa7b;
-  transform: scale(1.3);
-  margin-right: 10px;
+  accent-color: #10b981;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* Todo Text */
-#todo-list span {
+#todo-list .todo-text {
   flex: 1;
-  cursor: pointer;
   font-size: 1rem;
-  transition: color 0.3s ease;
-}
-
-#todo-list span:hover {
-  color: #a3ffea;
-}
-
-/* Delete Button */
-#todo-list button {
-  background: #ff4b5c;
   color: #fff;
+  text-align: left;
+  word-break: break-word; /* Agar lamba text ho to screen se bahar na jaye break ho jaye */
+  transition: all 0.3s ease;
+}
+
+/* Action Buttons Wrapper */
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Action Buttons (Edit & Delete) */
+.actions button {
   border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: 8px;
+  padding: 8px 12px;
   cursor: pointer;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: #fff;
 }
 
-#todo-list button:hover {
-  background: #ff6b81;
-  transform: scale(1.05);
+.edit-btn {
+  background: rgba(255, 255, 255, 0.2);
+}
+.edit-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
 }
 
-/* Completed Todo Animation */
-#todo-list li input[type="checkbox"]:checked + span {
+.delete-btn {
+  background: #ef4444;
+}
+.delete-btn:hover {
+  background: #f87171;
+}
+
+/* Completed Todo Visual Effect */
+#todo-list li.completed {
+  opacity: 0.6;
+}
+#todo-list li.completed .todo-text {
   text-decoration: line-through;
-  color: #b0b0b0;
-  transition: all 0.3s ease;
+  color: #d1d5db;
 }
 
-/* Smooth fade-in for new todos */
-#todo-list li {
-  animation: fadeIn 0.4s ease forwards;
-}
-
-@keyframes fadeIn {
+/* Animations */
+@keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Responsive */
-@media (max-width: 480px) {
-  body {
-    padding-top: 50px;
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
   }
-  #todo-input {
-    width: 200px;
+}
+
+/* Ekdum Chhote Mobiles Ke Liye Extra Protection (e.g. JioPhone ya old devices ~280px-320px) */
+@media (max-width: 360px) {
+  .todo-container {
+    padding: 20px 14px;
   }
-  #todo-list {
-    width: 300px;
+  h1 {
+    font-size: 1.8rem;
+  }
+  .actions button {
+    padding: 6px 8px;
+    font-size: 0.8rem;
   }
 }
